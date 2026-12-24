@@ -1,0 +1,16 @@
+metric,A,B,sig_A,sig_B,ns
+bF1,BPE,UNI,0,15,0
+bF1,BPE,WP,0,15,0
+bF1,WP,UNI,0,15,0
+bpc,BPE,UNI,16,0,2
+bpc,BPE,WP,4,8,6
+bpc,WP,UNI,18,0,0
+fertility,BPE,UNI,18,0,0
+fertility,BPE,WP,18,0,0
+fertility,WP,UNI,17,1,0
+renyi,BPE,UNI,17,1,0
+renyi,BPE,WP,18,0,0
+renyi,WP,UNI,15,3,0
+stem_rec,BPE,UNI,0,16,2
+stem_rec,BPE,WP,2,15,1
+stem_rec,WP,UNI,0,17,1

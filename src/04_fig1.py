@@ -1,0 +1,25 @@
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+from PIL import Image, ImageOps
+plt.rcParams.update({'font.family':'sans-serif','font.sans-serif':['DejaVu Sans'],'font.size':8})
+fig,ax=plt.subplots(figsize=(7.2,3.0)); ax.set_xlim(-1.5,101.5); ax.set_ylim(0,42); ax.axis('off')
+def box(x,y,w,h,t,fc='#f1f5f9',ec='#94a3b8'):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.3,rounding_size=1.2',fc=fc,ec=ec,lw=0.9))
+    ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=6.4,color='#191919',linespacing=1.25)
+def arr(x1,y1,x2,y2): ax.annotate('',xy=(x2,y2),xytext=(x1,y1),arrowprops=dict(arrowstyle='-|>',color='#666666',lw=0.9))
+box(0,15,17,12,'UD v2 treebanks\n6 languages\n≈330k tokens each\n+ gold morphology')
+box(21,15,14,12,'Block-wise\n10-fold CV\n(25-sentence\nblocks)')
+box(39,30,20,9,'BPE vocabulary\n(frequency merges)',fc='#dbeafe',ec='#257de0')
+box(39,16.5,20,9,'WordPiece vocabulary\n(likelihood-gain merges)',fc='#ffedd5',ec='#f47230')
+box(39,3,20,9,'Unigram vocabulary\n(EM + pruning)',fc='#ccfbf1',ec='#00b894')
+box(63,16.5,14,9,'Inference:\nMerge, MaxMatch\nor Viterbi')
+box(81,30,19,9,'Compression\nfertility, Rényi eff.')
+box(81,16.5,19,9,'Morphology\nboundary F1,\nstem recall')
+box(81,3,19,9,'Language model\nKN-3 bits/char, speed')
+arr(17.6,21,20.4,21)
+for y in (34.5,21,7.5): arr(35.6,21,38.4,y); arr(59.6,y,62.4,21)
+for y in (34.5,21,7.5): arr(77.6,21,80.4,y)
+ax.text(49,41,'|V| ∈ {4k, 8k, 16k}',ha='center',fontsize=7.6,color='#666666')
+p='/home/claude/outputs/figures/figure_1_pipeline.png'; fig.savefig(p,dpi=300,bbox_inches='tight',facecolor='white')
+with Image.open(p) as im: fr=ImageOps.expand(im.convert('RGB'),border=1,fill='#94a3b8')
+fr.save(p,dpi=(300,300))

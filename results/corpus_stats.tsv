@@ -1,0 +1,6 @@
+en	sent	19250	tok	330601	types	28488	hapax	14298	chars	179	meanlen 4.13	gold	5691	stem	5666
+es	sent	10518	tok	330123	types	32051	hapax	16580	chars	109	meanlen 4.43	gold	3501	stem	5005
+cs	sent	19750	tok	330052	types	54905	hapax	32852	chars	133	meanlen 4.66	gold	10304	stem	9862
+ru	sent	19086	tok	330230	types	61790	hapax	38393	chars	158	meanlen 5.00	gold	5991	stem	8540
+fi	sent	30532	tok	330106	types	83175	hapax	57426	chars	257	meanlen 6.25	gold	5689	stem	15433
+tr	sent	35275	tok	330101	types	72893	hapax	47907	chars	110	meanlen 5.44	gold	0	stem	39214
